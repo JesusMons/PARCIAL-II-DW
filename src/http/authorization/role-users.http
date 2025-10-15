@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+@roleUserId = 1
+
+### Get all role-user relations (protected)
+GET {{baseUrl}}/api/authorization/role-users
+Authorization: Bearer {{authToken}}
+
+### Create role-user relation (protected)
+POST {{baseUrl}}/api/authorization/role-users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "role_id": 1,
+  "user_id": 1,
+  "is_active": "ACTIVE"
+}
+
+### Get role-user relation by id (protected)
+GET {{baseUrl}}/api/authorization/role-users/{{roleUserId}}
+Authorization: Bearer {{authToken}}
+
+### Update role-user relation (protected)
+PUT {{baseUrl}}/api/authorization/role-users/{{roleUserId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "role_id": 1,
+  "user_id": 1,
+  "is_active": "ACTIVE"
+}
+
+### Delete role-user relation (protected, hard delete)
+DELETE {{baseUrl}}/api/authorization/role-users/{{roleUserId}}
+Authorization: Bearer {{authToken}}
+
+### Deactivate role-user relation (protected, soft delete)
+PATCH {{baseUrl}}/api/authorization/role-users/{{roleUserId}}/deactivate
+Authorization: Bearer {{authToken}}
+
+###
+### Public endpoints
+###
+
+### Get all role-user relations (public)
+GET {{baseUrl}}/api/authorization/role-users/public
+
+### Create role-user relation (public)
+POST {{baseUrl}}/api/authorization/role-users/public
+Content-Type: application/json
+
+{
+  "role_id": 2,
+  "user_id": 2,
+  "is_active": "ACTIVE"
+}
+
+### Get role-user relation by id (public)
+GET {{baseUrl}}/api/authorization/role-users/public/{{roleUserId}}
+
+### Update role-user relation (public)
+PUT {{baseUrl}}/api/authorization/role-users/public/{{roleUserId}}
+Content-Type: application/json
+
+{
+  "role_id": 1,
+  "user_id": 1,
+  "is_active": "ACTIVE"
+}
+
+### Delete role-user relation (public, hard delete)
+DELETE {{baseUrl}}/api/authorization/role-users/public/{{roleUserId}}
+
+### Deactivate role-user relation (public, soft delete)
+PATCH {{baseUrl}}/api/authorization/role-users/public/{{roleUserId}}/deactivate

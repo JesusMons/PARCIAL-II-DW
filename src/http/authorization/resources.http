@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+@resourceId = 1
+
+### Get all resources (protected)
+GET {{baseUrl}}/api/authorization/resources
+Authorization: Bearer {{authToken}}
+
+### Create resource (protected)
+POST {{baseUrl}}/api/authorization/resources
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "path": "/api/example",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Get resource by id (protected)
+GET {{baseUrl}}/api/authorization/resources/{{resourceId}}
+Authorization: Bearer {{authToken}}
+
+### Update resource (protected)
+PUT {{baseUrl}}/api/authorization/resources/{{resourceId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "path": "/api/example",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Delete resource (protected, hard delete)
+DELETE {{baseUrl}}/api/authorization/resources/{{resourceId}}
+Authorization: Bearer {{authToken}}
+
+### Deactivate resource (protected, soft delete)
+PATCH {{baseUrl}}/api/authorization/resources/{{resourceId}}/deactivate
+Authorization: Bearer {{authToken}}
+
+###
+### Public endpoints
+###
+
+### Get all resources (public)
+GET {{baseUrl}}/api/authorization/resources/public
+
+### Create resource (public)
+POST {{baseUrl}}/api/authorization/resources/public
+Content-Type: application/json
+
+{
+  "path": "/api/example",
+  "method": "GET",
+  "is_active": "ACTIVE"
+}
+
+### Get resource by id (public)
+GET {{baseUrl}}/api/authorization/resources/public/{{resourceId}}
+
+### Update resource (public)
+PUT {{baseUrl}}/api/authorization/resources/public/{{resourceId}}
+Content-Type: application/json
+
+{
+  "path": "/api/example",
+  "method": "POST",
+  "is_active": "ACTIVE"
+}
+
+### Delete resource (public, hard delete)
+DELETE {{baseUrl}}/api/authorization/resources/public/{{resourceId}}
+
+### Deactivate resource (public, soft delete)
+PATCH {{baseUrl}}/api/authorization/resources/public/{{resourceId}}/deactivate

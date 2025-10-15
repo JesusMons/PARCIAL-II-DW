@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+@authorId = 1
+
+### Get all authors (protected)
+GET {{baseUrl}}/api/jmauthors
+Authorization: Bearer {{authToken}}
+
+### Create author (protected)
+POST {{baseUrl}}/api/jmauthors
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Jane Doe"
+}
+
+### Get author by id (protected)
+GET {{baseUrl}}/api/jmauthors/{{authorId}}
+Authorization: Bearer {{authToken}}
+
+### Update author (protected)
+PUT {{baseUrl}}/api/jmauthors/{{authorId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Jane Doe Updated"
+}
+
+### Delete author (protected, hard delete)
+DELETE {{baseUrl}}/api/jmauthors/{{authorId}}
+Authorization: Bearer {{authToken}}
+
+### Deactivate author (protected, soft delete)
+PATCH {{baseUrl}}/api/jmauthors/{{authorId}}/deactivate
+Authorization: Bearer {{authToken}}
+
+###
+### Public endpoints
+###
+
+### Get all authors (public)
+GET {{baseUrl}}/api/jmauthors/public
+
+### Create author (public)
+POST {{baseUrl}}/api/jmauthors/public
+Content-Type: application/json
+
+{
+  "name": "Public Author"
+}
+
+### Get author by id (public)
+GET {{baseUrl}}/api/jmauthors/public/{{authorId}}
+
+### Update author (public)
+PUT {{baseUrl}}/api/jmauthors/public/{{authorId}}
+Content-Type: application/json
+
+{
+  "name": "Public Author Updated"
+}
+
+### Delete author (public, hard delete)
+DELETE {{baseUrl}}/api/jmauthors/public/{{authorId}}
+
+### Deactivate author (public, soft delete)
+PATCH {{baseUrl}}/api/jmauthors/public/{{authorId}}/deactivate

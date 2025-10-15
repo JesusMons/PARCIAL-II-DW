@@ -1,0 +1,85 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+@newsId = 1
+@authorId = 1
+
+### Get all news (protected)
+GET {{baseUrl}}/api/jmnews
+Authorization: Bearer {{authToken}}
+
+### Create news (protected)
+POST {{baseUrl}}/api/jmnews
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "abstract": "Sample abstract text",
+  "content_news": "Longer sample content for the news article.",
+  "author_id": {{authorId}}
+}
+
+### Get news by id (protected)
+GET {{baseUrl}}/api/jmnews/{{newsId}}
+Authorization: Bearer {{authToken}}
+
+### Update news (protected)
+PUT {{baseUrl}}/api/jmnews/{{newsId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "abstract": "Updated abstract",
+  "content_news": "Updated content for the news article.",
+  "author_id": {{authorId}}
+}
+
+### Delete news (protected, hard delete)
+DELETE {{baseUrl}}/api/jmnews/{{newsId}}
+Authorization: Bearer {{authToken}}
+
+### Deactivate news (protected, soft delete)
+PATCH {{baseUrl}}/api/jmnews/{{newsId}}/deactivate
+Authorization: Bearer {{authToken}}
+
+### List news by author (protected)
+GET {{baseUrl}}/api/jmnews/by-author/{{authorId}}
+Authorization: Bearer {{authToken}}
+
+###
+### Public endpoints
+###
+
+### Get all news (public)
+GET {{baseUrl}}/api/jmnews/public
+
+### Create news (public)
+POST {{baseUrl}}/api/jmnews/public
+Content-Type: application/json
+
+{
+  "abstract": "Sample public abstract",
+  "content_news": "Sample public content.",
+  "author_id": {{authorId}}
+}
+
+### Get news by id (public)
+GET {{baseUrl}}/api/jmnews/public/{{newsId}}
+
+### Update news (public)
+PUT {{baseUrl}}/api/jmnews/public/{{newsId}}
+Content-Type: application/json
+
+{
+  "abstract": "Updated public abstract",
+  "content_news": "Updated public content.",
+  "author_id": {{authorId}}
+}
+
+### Delete news (public, hard delete)
+DELETE {{baseUrl}}/api/jmnews/public/{{newsId}}
+
+### Deactivate news (public, soft delete)
+PATCH {{baseUrl}}/api/jmnews/public/{{newsId}}/deactivate
+
+### List news by author (public)
+GET {{baseUrl}}/api/jmnews/public/by-author/{{authorId}}

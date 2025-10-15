@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+
+### Get refresh tokens (protected)
+GET {{baseUrl}}/api/authorization/refresh-tokens
+Authorization: Bearer {{authToken}}
+
+### Get refresh tokens (public)
+GET {{baseUrl}}/api/authorization/refresh-tokens/public

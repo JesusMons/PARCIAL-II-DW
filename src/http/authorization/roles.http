@@ -1,0 +1,76 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+@roleId = 1
+
+### Get all roles (protected)
+GET {{baseUrl}}/api/authorization/roles
+Authorization: Bearer {{authToken}}
+
+### Create role (protected)
+POST {{baseUrl}}/api/authorization/roles
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Editor",
+  "description": "Role with edit permissions",
+  "is_active": "ACTIVE"
+}
+
+### Get role by id (protected)
+GET {{baseUrl}}/api/authorization/roles/{{roleId}}
+Authorization: Bearer {{authToken}}
+
+### Update role (protected)
+PUT {{baseUrl}}/api/authorization/roles/{{roleId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Editor Updated",
+  "description": "Updated description",
+  "is_active": "ACTIVE"
+}
+
+### Delete role (protected, hard delete)
+DELETE {{baseUrl}}/api/authorization/roles/{{roleId}}
+Authorization: Bearer {{authToken}}
+
+### Deactivate role (protected, soft delete)
+PATCH {{baseUrl}}/api/authorization/roles/{{roleId}}/deactivate
+Authorization: Bearer {{authToken}}
+
+###
+### Public endpoints
+###
+
+### Get all roles (public)
+GET {{baseUrl}}/api/authorization/roles/public
+
+### Create role (public)
+POST {{baseUrl}}/api/authorization/roles/public
+Content-Type: application/json
+
+{
+  "name": "admin",
+  "is_active": "ACTIVE"
+}
+
+### Get role by id (public)
+GET {{baseUrl}}/api/authorization/roles/public/{{roleId}}
+
+### Update role (public)
+PUT {{baseUrl}}/api/authorization/roles/public/{{roleId}}
+Content-Type: application/json
+
+{
+  "name": "Viewer Updated",
+  "description": "Updated description",
+  "is_active": "ACTIVE"
+}
+
+### Delete role (public, hard delete)
+DELETE {{baseUrl}}/api/authorization/roles/public/{{roleId}}
+
+### Deactivate role (public, soft delete)
+PATCH {{baseUrl}}/api/authorization/roles/public/{{roleId}}/deactivate

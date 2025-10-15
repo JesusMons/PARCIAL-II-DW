@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+@resourceRoleId = 1
+
+### Get all resource-role relations (protected)
+GET {{baseUrl}}/api/authorization/resource-roles
+Authorization: Bearer {{authToken}}
+
+### Create resource-role relation (protected)
+POST {{baseUrl}}/api/authorization/resource-roles
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "resource_id": 1,
+  "role_id": 1,
+  "is_active": "ACTIVE"
+}
+
+### Get resource-role relation by id (protected)
+GET {{baseUrl}}/api/authorization/resource-roles/{{resourceRoleId}}
+Authorization: Bearer {{authToken}}
+
+### Update resource-role relation (protected)
+PUT {{baseUrl}}/api/authorization/resource-roles/{{resourceRoleId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "resource_id": 1,
+  "role_id": 1,
+  "is_active": "ACTIVE"
+}
+
+### Delete resource-role relation (protected, hard delete)
+DELETE {{baseUrl}}/api/authorization/resource-roles/{{resourceRoleId}}
+Authorization: Bearer {{authToken}}
+
+### Deactivate resource-role relation (protected, soft delete)
+PATCH {{baseUrl}}/api/authorization/resource-roles/{{resourceRoleId}}/deactivate
+Authorization: Bearer {{authToken}}
+
+###
+### Public endpoints
+###
+
+### Get all resource-role relations (public)
+GET {{baseUrl}}/api/authorization/resource-roles/public
+
+### Create resource-role relation (public)
+POST {{baseUrl}}/api/authorization/resource-roles/public
+Content-Type: application/json
+
+{
+  "resource_id": 1,
+  "role_id": 1,
+  "is_active": "ACTIVE"
+}
+
+### Get resource-role relation by id (public)
+GET {{baseUrl}}/api/authorization/resource-roles/public/{{resourceRoleId}}
+
+### Update resource-role relation (public)
+PUT {{baseUrl}}/api/authorization/resource-roles/public/{{resourceRoleId}}
+Content-Type: application/json
+
+{
+  "resource_id": 1,
+  "role_id": 1,
+  "is_active": "ACTIVE"
+}
+
+### Delete resource-role relation (public, hard delete)
+DELETE {{baseUrl}}/api/authorization/resource-roles/public/{{resourceRoleId}}
+
+### Deactivate resource-role relation (public, soft delete)
+PATCH {{baseUrl}}/api/authorization/resource-roles/public/{{resourceRoleId}}/deactivate

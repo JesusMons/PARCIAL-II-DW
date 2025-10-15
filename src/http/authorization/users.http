@@ -1,0 +1,93 @@
+@baseUrl = http://localhost:4000
+@authToken = {{authToken}}
+@userId = 1
+
+### Get all users (protected)
+GET {{baseUrl}}/api/authorization/users
+Authorization: Bearer {{authToken}}
+
+### Create user (protected)
+POST {{baseUrl}}/api/authorization/users
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "username": "protected_user",
+  "email": "protected_user@example.com",
+  "password": "Secret123!",
+  "is_active": "ACTIVE",
+  "avatar": null
+}
+
+### Get user by id (protected)
+GET {{baseUrl}}/api/authorization/users/{{userId}}
+Authorization: Bearer {{authToken}}
+
+### Update user (protected)
+PUT {{baseUrl}}/api/authorization/users/{{userId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "username": "protected_user_updated",
+  "email": "protected_user@example.com",
+  "password": "Secret123!",
+  "is_active": "ACTIVE",
+  "avatar": null
+}
+
+### Delete user (protected, hard delete)
+DELETE {{baseUrl}}/api/authorization/users/{{userId}}
+Authorization: Bearer {{authToken}}
+
+### Deactivate user (protected, soft delete)
+PATCH {{baseUrl}}/api/authorization/users/{{userId}}/deactivate
+Authorization: Bearer {{authToken}}
+
+
+
+
+
+
+
+
+
+###
+### Public endpoints
+###
+
+### Get all users (public)
+GET {{baseUrl}}/api/authorization/users/public
+
+### Create user (public)
+POST {{baseUrl}}/api/authorization/users/public
+Content-Type: application/json
+
+{
+  "username": "revisor",
+  "email": "revisor@example.com",
+  "password": "6640",
+  "is_active": "ACTIVE",
+  "avatar": null
+}
+
+### Get user by id (public)
+GET {{baseUrl}}/api/authorization/users/public/{{userId}}
+
+### Update user (public)
+PUT {{baseUrl}}/api/authorization/users/public/{{userId}}
+Content-Type: application/json
+
+{
+  "username": "public_user_updated",
+  "email": "public_user@example.com",
+  "password": "Secret123!",
+  "is_active": "ACTIVE",
+  "avatar": null
+}
+
+### Delete user (public, hard delete)
+DELETE {{baseUrl}}/api/authorization/users/public/{{userId}}
+
+### Deactivate user (public, soft delete)
+PATCH {{baseUrl}}/api/authorization/users/public/{{userId}}/deactivate
